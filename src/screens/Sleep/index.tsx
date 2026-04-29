@@ -96,8 +96,8 @@ export function Sleep() {
   const sleepDebt = useMemo(() => calcSleepDebt(sleepHistory, profile.sleepNeed), [sleepHistory, profile.sleepNeed]);
 
   const last7 = sleepHistory.slice(-7);
-  const avgDuration = last7.reduce((s, e) => s + e.duration, 0) / last7.length;
-  const avgQuality = last7.reduce((s, e) => s + e.quality, 0) / last7.length;
+  const avgDuration = last7.length > 0 ? last7.reduce((s, e) => s + e.duration, 0) / last7.length : 0;
+  const avgQuality = last7.length > 0 ? last7.reduce((s, e) => s + e.quality, 0) / last7.length : 0;
 
   const maxBarH = 80;
 
@@ -202,9 +202,11 @@ export function Sleep() {
           <p className="text-xs text-white/40 font-semibold uppercase tracking-wider mb-4">7 dernières nuits</p>
           <div className="flex items-end justify-between gap-1.5">
             {last7.map((entry, i) => {
-              const barH = Math.round((entry.duration / 10) * maxBarH);
+              const barH = Math.max(4, Math.round((entry.duration / 10) * maxBarH));
               const isBelowNeed = entry.duration < profile.sleepNeed;
-              const dayIdx = (new Date().getDay() - (last7.length - 1 - i) + 7) % 7;
+              // getDay() returns 0=Sun…6=Sat; convert to Mon=0…Sun=6 for French array
+              const todayFr = (new Date().getDay() + 6) % 7;
+              const dayIdx = (todayFr - (last7.length - 1 - i) + 7) % 7;
               return (
                 <div key={i} className="flex-1 flex flex-col items-center gap-1">
                   <span className="text-[9px] text-white/30 font-bold">

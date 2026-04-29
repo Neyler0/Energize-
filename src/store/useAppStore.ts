@@ -70,7 +70,7 @@ const mockSleepHistory: SleepEntry[] = [
 
 export const useAppStore = create<AppState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       onboardingComplete: false,
       setOnboardingComplete: (v) => set({ onboardingComplete: v }),
 

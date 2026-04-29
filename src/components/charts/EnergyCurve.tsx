@@ -43,12 +43,12 @@ export function EnergyCurve({ height = 140, showLabels = true, compact = false }
     label: p.label,
   }));
 
-  // Current time x position
-  const totalHours = 24;
+  // Current time x position — curve starts at wakeTime, spans 24h
   const wakeHour = profile.wakeTime;
   let hoursFromWake = currentHour - wakeHour;
   if (hoursFromWake < 0) hoursFromWake += 24;
-  const nowFraction = Math.min(1, hoursFromWake / totalHours);
+  // Clamp: if we're before wake time, show at start; if past 24h window, show at end
+  const nowFraction = Math.max(0, Math.min(1, hoursFromWake / 24));
   const nowX = padX + nowFraction * chartW;
 
   // Create smooth SVG path using cubic bezier

@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #070711;
+    --bg-surface: #0F0F1E;
+    --bg-card: #161627;
+    --bg-elevated: #1E1E35;
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-medium: rgba(255, 255, 255, 0.10);
+
+    --energy-from: #7C6EFF;
+    --energy-to: #4ECDC4;
+    --sleep-from: #F59E0B;
+    --sleep-to: #EF4444;
+    --stress-from: #EC4899;
+    --stress-to: #8B5CF6;
+
+    --text-primary: #F0F0FF;
+    --text-secondary: #8888AA;
+    --text-tertiary: #555577;
+  }
+
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: -apple-system, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+    margin: 0;
+    overflow: hidden;
+    height: 100dvh;
+  }
+
+  #root {
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at 50% 0%, rgba(124, 110, 255, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 100% 100%, rgba(78, 205, 196, 0.05) 0%, transparent 50%),
+                var(--bg-primary);
+  }
+}
+
+@layer utilities {
+  .gradient-energy {
+    background: linear-gradient(135deg, var(--energy-from), var(--energy-to));
+  }
+  .gradient-sleep {
+    background: linear-gradient(135deg, var(--sleep-from), var(--sleep-to));
+  }
+  .gradient-stress {
+    background: linear-gradient(135deg, var(--stress-from), var(--stress-to));
+  }
+  .text-gradient-energy {
+    background: linear-gradient(135deg, var(--energy-from), var(--energy-to));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-gradient-sleep {
+    background: linear-gradient(135deg, var(--sleep-from), var(--sleep-to));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-gradient-stress {
+    background: linear-gradient(135deg, var(--stress-from), var(--stress-to));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .glass {
+    background: rgba(22, 22, 39, 0.80);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-subtle);
+  }
+  .glass-strong {
+    background: rgba(30, 30, 53, 0.90);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid var(--border-medium);
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .tap-highlight-none {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Smooth scrolling within cards */
+.scroll-container {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scroll-container::-webkit-scrollbar {
+  display: none;
+}
